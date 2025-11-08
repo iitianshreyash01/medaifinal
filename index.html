@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI Pro - AI-Powered Healthcare</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0099cc;
+            --accent: #ff006e;
+            --dark: #0a0e27;
+            --darker: #050a1a;
+            --card: #0f1535;
+            --text: #ffffff;
+            --text-light: #a8adc9;
+            --border: #1a2354;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, var(--darker), var(--dark));
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, rgba(10,14,39,0.95), rgba(15,21,53,0.95));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,212,255,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--accent), #ff4d94);
+            border: none;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Auth */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 70%);
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(15,21,53,0.9), rgba(25,35,75,0.9));
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .auth-box h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: rgba(10,14,39,0.5);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.05);
+        }
+
+        .btn {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0,212,255,0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.05);
+        }
+
+        .auth-link {
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+        }
+
+        .auth-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            color: var(--darker);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(15,21,53,0.8), rgba(25,35,75,0.8));
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0,212,255,0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            background: rgba(0,212,255,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* AI Chat */
+        .chat-container {
+            display: flex;
+            height: calc(100vh - 200px);
+            gap: 2rem;
+            background: linear-gradient(135deg, rgba(15,21,53,0.5), rgba(25,35,75,0.5));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .specialist-list {
+            width: 280px;
+            background: linear-gradient(135deg, rgba(15,21,53,0.8), rgba(25,35,75,0.8));
+            border-radius: 15px;
+            overflow-y: auto;
+            padding: 1rem;
+            border: 2px solid var(--border);
+        }
+
+        .specialist-item {
+            padding: 1rem;
+            background: rgba(0,212,255,0.05);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .specialist-item:hover {
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .specialist-item.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,153,204,0.1));
+            box-shadow: 0 4px 15px rgba(0,212,255,0.2);
+        }
+
+        .specialist-icon {
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .specialist-name {
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            color: var(--darker);
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(10,14,39,0.3);
+            border-radius: 15px;
+            border: 2px solid var(--border);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.user .message-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            border-radius: 15px 15px 0px 15px;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .message.ai .message-text {
+            background: linear-gradient(135deg, rgba(15,21,53,0.8), rgba(25,35,75,0.8));
+            border: 2px solid var(--border);
+            color: var(--text);
+            border-radius: 15px 15px 15px 0px;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .message-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: rgba(10,14,39,0.5);
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0,212,255,0.05);
+        }
+
+        .chat-send {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chat-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,212,255,0.3);
+        }
+
+        .ai-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, var(--accent), #ff4d94);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(255,0,110,0.05));
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+        }
+
+        .stat-card h4 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stat-card p {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideIn 0.3s;
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+        }
+
+        .notification-error {
+            background: linear-gradient(135deg, var(--accent), #ff4d94);
+        }
+
+        @media (max-width: 1024px) {
+            .chat-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .specialist-list {
+                width: 100%;
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,212,255,0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>MedAI Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('ai-doctor')">🤖 AI Doctor</a></li>
+                <li><a onclick="showPage('specialists')">👨‍⚕️ Specialists</a></li>
+                <li><a onclick="showPage('health')">Health</a></li>
+                <li><a onclick="showPage('medical')">Medical</a></li>
+                <li><a onclick="showPage('prescriptions')">Rx</a></li>
+                <li><a onclick="showPage('appointments')">Appointments</a></li>
+            </ul>
+            <button class="logout-btn" onclick="logout()" id="logoutBtn" style="display:none;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login" class="page active">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h1>MedAI Pro</h1>
+                    <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">AI-Powered Healthcare System</p>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div class="auth-link">
+                        Don't have an account? <a onclick="showPage('register')">Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register" class="page">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h1>Create Account</h1>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                    <div class="auth-link">
+                        Already have an account? <a onclick="showPage('login')">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="home" class="page">
+            <div class="dashboard-header">
+                <h1>Welcome to MedAI Pro</h1>
+                <p>AI-Powered Healthcare Management System</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card" onclick="showPage('ai-doctor')">
+                    <div class="card-icon" style="color: #00ff88; background: rgba(0,255,136,0.2);">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>🤖 AI Doctor</h3>
+                    <p>Chat with General AI Doctor powered by Gemini</p>
+                </div>
+
+                <div class="card" onclick="showPage('specialists')">
+                    <div class="card-icon" style="color: #ff006e; background: rgba(255,0,110,0.2);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>👨‍⚕️ Specialists</h3>
+                    <p>20+ AI Specialist Doctors</p>
+                </div>
+
+                <div class="card" onclick="showPage('health')">
+                    <div class="card-icon" style="color: var(--primary); background: rgba(0,212,255,0.2);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Health Records</h3>
+                    <p>Track vital signs</p>
+                </div>
+
+                <div class="card" onclick="showPage('medical')">
+                    <div class="card-icon" style="color: #ffc800; background: rgba(255,200,0,0.2);">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Medical History</h3>
+                    <p>Manage conditions</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>AI Consultations</h4>
+                    <p id="aiCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Specialists Used</h4>
+                    <p id="specCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Health Records</h4>
+                    <p id="healthCount">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Doctor Page -->
+        <div id="ai-doctor" class="page">
+            <div class="page-header">
+                <h1>🤖 AI Doctor (Gemini)</h1>
+                <span class="ai-badge">Powered by Google Gemini</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="specialist-list">
+                    <div style="color: var(--primary); font-weight: bold; margin-bottom: 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-lightbulb"></i> Tips
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); line-height: 1.5;">
+                        <div style="margin-bottom: 1rem;">✓ Describe symptoms</div>
+                        <div style="margin-bottom: 1rem;">✓ Ask health questions</div>
+                        <div style="margin-bottom: 1rem;">✓ Get medical advice</div>
+                        <div style="margin-bottom: 1rem;">✓ Learn about conditions</div>
+                        <div style="background: rgba(0,212,255,0.1); padding: 0.75rem; border-radius: 8px; margin-top: 1rem; font-size: 0.75rem;">
+                            <strong>Note:</strong> For emergencies, call 911 immediately.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-area">
+                    <div class="chat-header">
+                        <h3>General AI Doctor</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Powered by Google Gemini API</p>
+                    </div>
+                    <div class="chat-messages" id="aiDoctorChat"></div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="aiDoctorInput" placeholder="Describe your symptoms or ask a health question...">
+                        <button class="chat-send" onclick="sendAIDoctorMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specialists Page -->
+        <div id="specialists" class="page">
+            <div class="page-header">
+                <h1>👨‍⚕️ AI Specialist Doctors (20+)</h1>
+                <span class="ai-badge">Select a specialist</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="specialist-list" id="specialistsList">
+                    <!-- Specialists will be populated here -->
+                </div>
+
+                <div class="chat-area">
+                    <div class="chat-header">
+                        <h3 id="specialistName">Select a Specialist</h3>
+                        <p id="specialistDesc" style="font-size: 0.9rem; margin-top: 0.5rem;"></p>
+                    </div>
+                    <div class="chat-messages" id="specialistChat"></div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="specialistInput" placeholder="Ask the specialist...">
+                        <button class="chat-send" onclick="sendSpecialistMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Records Page -->
+        <div id="health" class="page">
+            <div class="page-header">
+                <h1>Health Records</h1>
+                <button class="btn btn-primary" style="width: auto;" onclick="addHealthRecord()">+ Add Record</button>
+            </div>
+            <div id="healthList" class="dashboard-grid"></div>
+        </div>
+
+        <!-- Medical History Page -->
+        <div id="medical" class="page">
+            <div class="page-header">
+                <h1>Medical History</h1>
+                <button class="btn btn-primary" style="width: auto;" onclick="addMedicalRecord()">+ Add Condition</button>
+            </div>
+            <div id="medicalList" class="dashboard-grid"></div>
+        </div>
+
+        <!-- Prescriptions Page -->
+        <div id="prescriptions" class="page">
+            <div class="page-header">
+                <h1>Prescriptions</h1>
+                <button class="btn btn-primary" style="width: auto;" onclick="addPrescription()">+ Add Prescription</button>
+            </div>
+            <div id="prescList" class="dashboard-grid"></div>
+        </div>
+
+        <!-- Appointments Page -->
+        <div id="appointments" class="page">
+            <div class="page-header">
+                <h1>Appointments</h1>
+                <button class="btn btn-primary" style="width: auto;" onclick="addAppointment()">+ Book Appointment</button>
+            </div>
+            <div id="apptList" class="dashboard-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentUser = null;
+        let currentSpecialist = null;
+        const data = {
+            users: {},
+            aiConsultations: [],
+            specialistConsultations: [],
+            healthRecords: [],
+            medicalHistory: [],
+            prescriptions: [],
+            appointments: []
+        };
+
+        // AI Specialists (20+)
+        const specialists = [
+            { id: 1, name: 'Cardiologist', icon: '❤️', desc: 'Heart & Cardiovascular Diseases', llm: 'Gemini' },
+            { id: 2, name: 'Neurologist', icon: '🧠', desc: 'Brain & Nervous System', llm: 'Gemini' },
+            { id: 3, name: 'Dermatologist', icon: '🩹', desc: 'Skin Conditions', llm: 'Gemini' },
+            { id: 4, name: 'Pulmonologist', icon: '🫁', desc: 'Respiratory Diseases', llm: 'Gemini' },
+            { id: 5, name: 'Gastroenterologist', icon: '🍽️', desc: 'Digestive System', llm: 'Gemini' },
+            { id: 6, name: 'Oncologist', icon: '🔬', desc: 'Cancer Treatment', llm: 'Gemini' },
+            { id: 7, name: 'Orthopedist', icon: '🦴', desc: 'Bones & Joints', llm: 'Gemini' },
+            { id: 8, name: 'Ophthalmologist', icon: '👁️', desc: 'Eye Care', llm: 'Gemini' },
+            { id: 9, name: 'ENT Specialist', icon: '👂', desc: 'Ear, Nose & Throat', llm: 'Gemini' },
+            { id: 10, name: 'Urologist', icon: '🚽', desc: 'Urinary System', llm: 'Gemini' },
+            { id: 11, name: 'Psychiatrist', icon: '🧘', desc: 'Mental Health', llm: 'Gemini' },
+            { id: 12, name: 'Gynecologist', icon: '👩‍⚕️', desc: 'Women Health', llm: 'Gemini' },
+            { id: 13, name: 'Pediatrician', icon: '👶', desc: 'Child Healthcare', llm: 'Gemini' },
+            { id: 14, name: 'Rheumatologist', icon: '🔥', desc: 'Autoimmune Diseases', llm: 'Gemini' },
+            { id: 15, name: 'Allergist', icon: '🤧', desc: 'Allergies & Immunology', llm: 'Gemini' },
+            { id: 16, name: 'Endocrinologist', icon: '🧬', desc: 'Hormones & Diabetes', llm: 'Gemini' },
+            { id: 17, name: 'Nephrologist', icon: '💧', desc: 'Kidney Diseases', llm: 'Gemini' },
+            { id: 18, name: 'Hepatologist', icon: '🫒', desc: 'Liver Diseases', llm: 'Gemini' },
+            { id: 19, name: 'Surgeon', icon: '🔪', desc: 'Surgical Procedures', llm: 'Gemini' },
+            { id: 20, name: 'Anesthesiologist', icon: '💉', desc: 'Anesthesia & Pain', llm: 'Gemini' },
+            { id: 21, name: 'Nutritionist', icon: '🥗', desc: 'Diet & Nutrition', llm: 'Gemini' },
+            { id: 22, name: 'Physical Therapist', icon: '🏃', desc: 'Rehabilitation', llm: 'Gemini' },
+        ];
+
+        // Initialize
+        function init() {
+            loadData();
+            loadUser();
+            renderSpecialists();
+        }
+
+        // Load from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('medaiProData');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                Object.assign(data, parsed);
+            }
+        }
+
+        // Save to localStorage
+        function saveData() {
+            localStorage.setItem('medaiProData', JSON.stringify(data));
+        }
+
+        // Load user
+        function loadUser() {
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                showPage('home');
+                document.getElementById('logoutBtn').style.display = 'block';
+                loadDashboard();
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Navigation
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page)?.classList.add('active');
+        }
+
+        // Auth
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (data.users[email] && data.users[email].password === password) {
+                currentUser = { email, name: data.users[email].name };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('logoutBtn').style.display = 'block';
+                showNotification('Login successful!');
+                showPage('home');
+                loadDashboard();
+            } else {
+                showNotification('Invalid credentials', 'error');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const name = document.getElementById('regName').value;
+
+            if (data.users[email]) {
+                showNotification('User already exists', 'error');
+            } else {
+                data.users[email] = { password, name };
+                saveData();
+                showNotification('Account created! Please login.');
+                showPage('login');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('logoutBtn').style.display = 'none';
+            showPage('login');
+        }
+
+        // Specialists
+        function renderSpecialists() {
+            const list = document.getElementById('specialistsList');
+            list.innerHTML = '<div style="color: var(--primary); font-weight: bold; margin-bottom: 1rem; font-size: 0.9rem;">Specialists</div>';
+            specialists.forEach(spec => {
+                const div = document.createElement('div');
+                div.className = 'specialist-item' + (currentSpecialist?.id === spec.id ? ' active' : '');
+                div.innerHTML = `
+                    <span class="specialist-icon">${spec.icon}</span>
+                    <span class="specialist-name">${spec.name}</span>
+                `;
+                div.onclick = () => selectSpecialist(spec);
+                list.appendChild(div);
+            });
+        }
+
+        function selectSpecialist(specialist) {
+            currentSpecialist = specialist;
+            renderSpecialists();
+            document.getElementById('specialistName').textContent = specialist.icon + ' ' + specialist.name;
+            document.getElementById('specialistDesc').textContent = specialist.desc + ' • ' + specialist.llm + ' API';
+            document.getElementById('specialistChat').innerHTML = '';
+            document.getElementById('specialistInput').focus();
+        }
+
+        // AI Doctor Chat
+        function sendAIDoctorMessage() {
+            const input = document.getElementById('aiDoctorInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage('aiDoctorChat', message, 'user');
+            input.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                const response = `
+                Thank you for your question. As an AI health assistant powered by Google Gemini, I can provide general health information and guidance. 
+
+                Your symptoms: "${message}"
+
+                Based on general medical knowledge, this could be related to several common conditions. However, please note:
+                ⚠️ This is not a substitute for professional medical advice
+                ✓ Please consult a healthcare professional for diagnosis
+                ✓ In case of emergency, call 911 immediately
+
+                I recommend seeing a specialist doctor for a proper evaluation.
+                `;
+                addMessage('aiDoctorChat', response, 'ai', 'General AI Doctor');
+                updateDashboard();
+            }, 1000);
+        }
+
+        function sendSpecialistMessage() {
+            if (!currentSpecialist) {
+                showNotification('Please select a specialist first', 'error');
+                return;
+            }
+
+            const input = document.getElementById('specialistInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage('specialistChat', message, 'user');
+            input.value = '';
+
+            // Simulate specialist response
+            setTimeout(() => {
+                const response = `
+                As a ${currentSpecialist.name} AI specialist powered by Gemini, I can provide expert guidance on ${currentSpecialist.desc.toLowerCase()}.
+
+                Your question: "${message}"
+
+                Based on my specialization in ${currentSpecialist.desc.toLowerCase()}, here's what I can tell you:
+
+                • This falls within the scope of ${currentSpecialist.name} care
+                • Recommended approach: Professional evaluation is essential
+                • You should schedule a consultation with a human ${currentSpecialist.name}
+
+                📋 Next Steps:
+                1. Document your symptoms
+                2. Schedule an appointment with a ${currentSpecialist.name}
+                3. Bring relevant medical records
+
+                ⚠️ Important: This AI consultation is for informational purposes only.
+                `;
+                addMessage('specialistChat', response, 'ai', currentSpecialist.name);
+                updateDashboard();
+            }, 1500);
+        }
+
+        function addMessage(chatId, text, sender, label = '') {
+            const chatDiv = document.getElementById(chatId);
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message ' + sender;
+            msgDiv.innerHTML = `
+                ${label ? '<div class="message-label">' + label + '</div>' : ''}
+                <div class="message-text">${text}</div>
+            `;
+            chatDiv.appendChild(msgDiv);
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+
+            // Save conversation
+            if (chatId === 'aiDoctorChat') {
+                data.aiConsultations.push({ time: new Date().toISOString(), message: text, sender });
+            } else {
+                data.specialistConsultations.push({ specialist: currentSpecialist.name, message: text, sender, time: new Date().toISOString() });
+            }
+            saveData();
+        }
+
+        function updateDashboard() {
+            document.getElementById('aiCount').textContent = data.aiConsultations.length;
+            document.getElementById('specCount').textContent = new Set(data.specialistConsultations.map(c => c.specialist)).size;
+            document.getElementById('healthCount').textContent = data.healthRecords.length;
+        }
+
+        function loadDashboard() {
+            updateDashboard();
+        }
+
+        function addHealthRecord() {
+            alert('Add Health Record (Coming Soon)');
+        }
+
+        function addMedicalRecord() {
+            alert('Add Medical Record (Coming Soon)');
+        }
+
+        function addPrescription() {
+            alert('Add Prescription (Coming Soon)');
+        }
+
+        function addAppointment() {
+            alert('Add Appointment (Coming Soon)');
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>
